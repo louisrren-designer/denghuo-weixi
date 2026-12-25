@@ -1,0 +1,28 @@
+const a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('home.js','utf8').split('s=RunStorage.read(houseStorage,G);')[0];
+vm.runInNewContext(src+`
+let house={built:['power','water','window','food'],tokens:3,component:0},linaSeen=['draft'];
+currentStation='window';
+if(typeof inspectTarget!=='undefined')inspectTarget='window';
+a.equal(desiredSite(),'desk','completed facilities: always return to supplies');
+house.built=['power','water','window'];
+a.equal(desiredSite(),'food','current goal survives manual window detour');
+house.tokens=0;
+a.equal(desiredSite(),'desk','a missing material routes to supplies, not the nearby facility');
+house.built=['power','water'];linaSeen=[];
+a.equal(desiredSite(),'snow','chapter still routes to the window before its dialogue');
+linaSeen=['draft'];house.tokens=1;
+a.equal(desiredSite(),'window','active window goal still routes to installing');
+house.tokens=0;
+a.equal(desiredSite(),'desk','window with no materials routes to supplies');
+currentStation='power';house.built=[];house.component=1;
+a.equal(desiredSite(),'power');
+house.component=0;
+a.equal(desiredSite(),'desk');
+a.equal(deskCaption(undefined),'去补充物资');
+a.equal(deskCaption(null,true),'补充物资');
+a.equal(deskCaption({result:{}}),'去查看通关记录');
+a.equal(deskCaption({result:{}},true),'查看通关记录');
+a.equal(deskCaption({result:{},pending:true}),'去领待取补给');
+`,{a});
+console.log('PASS quest destination ignores exploration, preserves story and material requirements');

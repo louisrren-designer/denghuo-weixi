@@ -1,0 +1,41 @@
+const a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'), state=new Map(),store={getItem:k=>state.get(k),setItem:(k,v)=>state.set(k,v)};
+vm.runInNewContext(fs.readFileSync('dialogue.js','utf8').split('const linaSeen=')[0]+`
+ const h={built:[],component:0},seen=LinaDialogue.read(store);
+ const skip={built:['power','water','window','food']};
+ a.equal(LinaDialogue.current(skip,['intro']),'intro');
+ a.equal(LinaDialogue.current(skip,['intro','reunion','shelter']),'shelter');
+ a.equal(LinaDialogue.next(skip,['intro','reunion','shelter']),'draft');
+ const read=id=>LinaDialogue.finish(store,seen,id);
+ a.equal(LinaDialogue.opening(seen),'prologue');read('prologue');
+ a.equal(LinaDialogue.opening(LinaDialogue.read(store)),null);
+ a.equal(LinaDialogue.opening(['intro']),null);
+ a.equal(LinaDialogue.next(h,seen),'intro');read('intro');
+ h.built.push('power');a.equal(LinaDialogue.next(h,seen),'reunion');read('reunion');
+ h.built.push('water');a.equal(LinaDialogue.next(h,seen),'shelter');read('shelter');
+ a.equal(LinaDialogue.next(h,seen),null);a.equal(LinaDialogue.next(h,seen,true),'draft');read('draft');
+ h.built.push('window');a.equal(LinaDialogue.next(h,seen),'pantry');read('pantry');
+ h.built.push('food');a.equal(LinaDialogue.next(h,seen),'watch');read('watch');read('watch');
+ a.equal(LinaDialogue.read(store).length,7);a.equal(LinaDialogue.next(h,seen),null);
+ a.equal(LinaDialogue.chapters.draft.lines[1].who,'周叔');
+ for(const [id,ch] of Object.entries(LinaDialogue.chapters)){
+  a.equal(ch.lines.length,3,id+' must have exactly three taps');
+  for(const line of ch.lines)a.ok(line.words.length<59,id+' exceeds the narrow panel text budget');
+  a.ok(LinaDialogue.linesFor(h,id).every(l=>l.words.length<59));
+ }
+ const story=(h,id)=>LinaDialogue.linesFor(h,id).map(l=>l.words).join(' ');
+ a.match(story({built:[],component:0},'intro'),/小满.*窗边.*家里留盏灯.*电池和营灯.*电源组件/);
+ a.match(story({built:[],component:1},'intro'),/电源组件已经拿回来了/);
+ a.match(story(h,'intro'),/把营灯点亮/);
+ a.match(story(h,'reunion'),/储水箱已经装好/);
+ a.match(story(h,'draft'),/挡板把破口封住了/);
+ a.doesNotMatch(story(h,'draft'),/从破口灌进来/);
+ a.match(story({built:['power','water']},'draft'),/从破口灌进来.*扣子扣上/);
+ a.match(story(h,'pantry'),/储备柜里有罐头/);
+ a.match(story(h,'watch'),/三下.*窗边那盏灯/);
+ const replay=LinaDialogue.linesFor(h,'draft');replay[0].words='changed';
+ a.notEqual(LinaDialogue.linesFor(h,'draft')[0].words,'changed');
+ store.setItem('unrelated-home-save','keep');const before=JSON.stringify(h);
+ LinaDialogue.reset(store,seen);a.equal(seen.length,0);a.equal(LinaDialogue.read(store).length,0);a.equal(LinaDialogue.opening(seen),'prologue');
+ a.equal(LinaDialogue.next(h,seen),'intro');a.equal(JSON.stringify(h),before);a.equal(store.getItem('unrelated-home-save'),'keep');
+`,{a,store});
+console.log('PASS 六幕依次触发、换人、回看存档');

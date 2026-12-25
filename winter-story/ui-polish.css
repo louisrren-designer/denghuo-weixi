@@ -1,0 +1,451 @@
+/* Winter dispatch UI polish. Loaded after style.css; the 720×1560 reference stage
+   and pointer-to-grid coordinate transform stay unchanged. */
+:root {
+ --winter-ink:#172428;
+ --winter-paper:#e5d4b3;
+ --winter-brass:#d7a566;
+ --winter-cream:#fff1d6;
+ --winter-fog:#c5cbc0;
+}
+
+/* Home: one task, three places. Keep the useful action on two readable lines,
+   rather than hiding its destination (which used to look like a different quest). */
+.storm-room .walkdock {
+ left:22px;right:22px;bottom:21px;padding:12px 13px 14px;
+ border-color:#909482;
+ background:linear-gradient(155deg,#293437fa,#1b262bf7 71%);
+ box-shadow:0 12px 29px #091219b3,inset 0 1px 0 #e5dac330,inset 0 -2px 0 #10191a;
+}
+.storm-room .walkdock-top {min-height:60px;gap:10px;margin-bottom:8px}
+.storm-room .taskline {
+ flex:1;min-width:0;padding:3px 0 3px 6px;
+ color:#ffe8be;font-size:30px;line-height:1.23;letter-spacing:0;
+ overflow-wrap:anywhere;text-wrap:pretty;
+}
+.storm-room .walk-actions {grid-template-columns:minmax(0,1fr) minmax(0,1.34fr) minmax(0,1fr);gap:8px}
+.storm-room .scene-control.walk-nav {
+ height:123px;min-width:0;gap:4px;padding:6px 4px 10px;
+ color:#f8edd6;border-color:#858b7a;
+ background:linear-gradient(155deg,#465454,#263438 77%);
+ box-shadow:inset 0 1px 0 #fff1d637,inset 0 -5px 0 #111d229c;
+ font-size:27px;
+}
+.storm-room .scene-control.walk-nav .scene-symbol {width:57px;height:57px}
+.storm-room .scene-control.walk-nav.selected:not(.task-nav) {
+ border-color:#b4b8a2;background:linear-gradient(145deg,#5c6759,#374647);
+}
+.storm-room .scene-control.walk-nav.task-nav {
+ gap:4px;color:#ffefce;border-color:#e0b574;
+ background:radial-gradient(ellipse at 53% 7%,#8e6945 0,#634b34 58%,#503b2a);
+ box-shadow:inset 0 1px 0 #ffe4aa85,inset 0 -5px 0 #2d221a9e,0 3px 0 #0e171b;
+}
+.storm-room .scene-control.walk-nav.task-nav.selected {
+ background:linear-gradient(150deg,#a8794d,#715233 71%);
+ border-color:#f6c88a;
+}
+.storm-room .walk-nav.task-nav .scene-symbol {width:58px;height:58px}
+.storm-room .task-nav-text {justify-items:start;text-align:left;line-height:1.12;gap:4px}
+.storm-room .task-nav-caption {
+ overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;
+ color:#fff0ce;font-size:23px;line-height:1.13;font-weight:735;
+}
+.storm-room .scene-control.walk-gear {
+ min-height:61px;width:95px;flex:none;
+ background:linear-gradient(145deg,#424f50,#283438);
+ border-color:#77877b;
+}
+.storm-room .scene-control.walk-gear .scene-caption {font-size:22px}
+.storm-room .lina-teaser .lina-fold {min-height:63px}
+
+/* The portrait and its paper docket share a single scroll snap point.
+   The top padding reserves the existing snowy skyline within the scrollport. */
+.clean-board .outlook {height:460px}
+.clean-board .rack {top:0px;height:415px;padding:213px 5px 6px;gap:12px}
+.clean-board .rack:has(.card:only-child) {justify-content:center}
+.clean-board .card {
+ border-width:3px;border-color:#74766a;
+ background:linear-gradient(100deg,#ad97715c 0,#f8edd866 11%,transparent 31%),linear-gradient(153deg,#f4e7cd,#dfcfaf 66%,#d4c3a4);
+ grid-template-columns:minmax(0,1fr);grid-template-rows:33px 66px 66px;
+ padding:10px 11px 5px;gap:4px;
+ box-shadow:0 3px 5px #131e23aa,inset 0 0 0 1px #fff2d4;
+}
+.clean-board .card:before {
+ width:55px;height:14px;top:-9px;left:calc(50% - 27.5px);z-index:1;
+ background:linear-gradient(#b9b6a7,#77786e 48%,#a5a18d 79%,#6a685e);
+}
+:is(.clean-board,.dispatch-people) .commissioner {
+ position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);
+ width:216px;height:201px;clip-path:inset(-18px -18px 0);user-select:none;
+}
+:is(.clean-board,.dispatch-people) .commissioner.child {width:186px;height:179px}
+:is(.clean-board,.dispatch-people) .commissioner.child .bust {transform:scaleX(-1)}
+:is(.clean-board,.dispatch-people) .commissioner.zhou {width:206px;height:187px}
+.clean-board .commissioner.public-order {width:200px;height:193px}
+.clean-board .public-order .scene-symbol {
+ position:absolute;width:100%;height:200px;bottom:-12px;
+ filter:drop-shadow(0 8px 6px #0c1827aa);
+}
+.clean-board .public-order.station:before {
+ content:"";position:absolute;inset:0 -10px -20px;
+ background:radial-gradient(ellipse at 50% 62%,#ffc37355,transparent 67%);
+}
+.clean-board .public-order.unknown {width:176px}
+.clean-board .public-order.unknown .scene-symbol {height:176px;bottom:-8px}
+.sealed-tag {
+ position:absolute;right:15px;top:82px;rotate:12deg;background:#e3c598;color:#543e21;
+ border:2px solid #92693d;border-radius:10px 10px 4px 4px;
+ font:700 36px/1 Georgia,serif;text-align:center;width:43px;padding:10px 0 4px;
+ box-shadow:1px 3px 4px #111a;
+}
+.sealed-tag:before {content:"";position:absolute;width:6px;height:6px;top:4px;left:16px;background:#715638;border-radius:50%}
+.clean-board .cardhead,.clean-board .reqs {grid-column:1}
+.clean-board .card .req {justify-content:flex-start;gap:5px;padding:3px 5px}
+.clean-board .req .art {scale:.63;margin-right:-32px;margin-bottom:-32px}
+.clean-board .req-copy {display:grid;gap:3px;line-height:1.06;min-width:0;text-align:left}
+.clean-board .req-name {font-size:19px;font-weight:700;white-space:nowrap}
+.clean-board .cardfoot {justify-content:center}
+.clean-board .card .cardfoot .done {margin-inline:0}
+.clean-board .card.secret .cardfoot {justify-content:space-between}
+.clean-board .card.secret.electric .cardfoot {justify-content:center}
+
+.clean-board .cardhead {color:#30261b;font-size:25px;letter-spacing:0}
+.clean-board .cardhead b {color:#493820;background:#c6b18b;font-size:20px;white-space:nowrap}
+.clean-board .card.electric {border-color:#aa8257;box-shadow:0 0 0 1px #ecb9728a,0 3px 7px #111d23c4,inset 0 0 0 1px #fff5d7}
+.clean-board .card.electric .cardhead b {color:#3d2919;background:#d8b37c}
+.clean-board .card.ready {border-color:#a77947;box-shadow:0 0 0 1px #edc18a,0 3px 6px #111d23d0,inset 0 0 0 1px #fff6dc}
+.clean-board .req {
+ border-color:#947d5880;color:#352c22;
+ background:linear-gradient(165deg,#967d5526,#bda57b53);
+ box-shadow:inset 0 1px 2px #62533c30;
+}
+.clean-board .req .qty {font-size:21px;font-variant-numeric:tabular-nums;color:#4f3e2c}
+.clean-board .req .qty.enough {color:#26533c}
+.clean-board .req:has(.enough) {border-color:#71866590;background:linear-gradient(140deg,#a9b08c48,#8c9e7266)}
+.clean-board .cardfoot strong,.clean-board .cardfoot button:not(.done) {font-size:20px;color:#514331}
+.clean-board .cardfoot .electricLabel {min-width:0;white-space:normal;line-height:1.10;color:#563718}
+.clean-board .cardfoot .secretCount {min-width:36px;min-height:62px;line-height:1.1}
+.clean-board .cardfoot .done {
+ flex:0 0 auto;min-width:110px;height:66px;line-height:1.15;font-size:25px;
+ color:#2f2014;border-color:#b58147;border-radius:6px 9px 7px 6px;
+ background:linear-gradient(145deg,#edbd80,#c5894d 78%);
+ box-shadow:0 3px 0 #775332,inset 0 1px 1px #ffe1ad,inset 0 -2px 2px #9c6536;
+}
+.clean-board .card:not(.electric):not(.secret).ready .cardfoot strong {display:none}
+.clean-board .card:not(.electric):not(.secret).ready .done {width:100%}
+.clean-board .ticketbar {top:417px;height:50px}
+.clean-board .timer {color:#f4e7cb;background:linear-gradient(95deg,#9c6940 0 8px,#293538 8px);border-color:#7c8275;font-size:22px}
+.clean-board .timer.rush {background:#824833;border-color:#d59a74}
+.clean-board .navorders button {height:48px;width:70px}
+.clean-board .board {
+ left:12px;right:12px;padding:9px;gap:4px;
+ background:linear-gradient(132deg,#4e5856,#273338 42%,#1e2a2d 71%);
+ border-color:#9a9a84;
+ box-shadow:0 8px 22px #050a0cb8,inset 0 0 0 3px #172326,inset 0 5px 14px #68746758;
+}
+.clean-board .cell:not(.lit):not([data-drop]) {
+ background:linear-gradient(162deg,#202c2f,#263237 68%,#2c3839);
+ border-color:#88958a47;box-shadow:inset 0 3px 7px #111a20a1,0 1px #bac4a41b;
+}
+.clean-board .cell.tool:not(.selected):not([data-drop]) {
+ border-color:#9bad86;background:radial-gradient(ellipse at 47% 34%,#5c6c58,#344641 85%);
+}
+.clean-board .cell.selected {border-color:#f6ca83;box-shadow:inset 0 0 0 2px #f4c68a,0 0 0 1px #33240e;}
+.clean-board .tools {left:12px;right:12px;grid-template-columns:121px minmax(0,1fr) 126px;gap:9px}
+.clean-board .detail {
+ border-color:#7b8a81;background:linear-gradient(151deg,#2f3c3f,#232f34);
+ box-shadow:inset 0 2px 8px #121f24,inset 0 -1px 0 #abb09a30;
+}
+.clean-board .detailtitle b {max-width:100%;font-size:25px;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.clean-board .detailtitle .micro {min-height:49px;font-size:20px}
+.clean-board .detailhint,.clean-board .detail .empty {font-size:23px;line-height:1.22}
+.clean-board .board-tool {min-height:125px;border-color:#828f81;background:linear-gradient(150deg,#4e5d57,#29383b)}
+.clean-board .board-tool.board-home {
+ background:linear-gradient(150deg,#745638,#483626);border-color:#bb9c71;
+}
+.clean-board .board-tool:active:not(:disabled),.storm-room .scene-control.walk-nav:active:not(:disabled) {
+ filter:brightness(1.12);box-shadow:inset 0 2px 6px #11191ca0;
+}
+
+/* Same framing, recess and lip as the game board, at the scale of a deep shelf. */
+.warehouse-rack {
+ width:662px;padding:28px 22px 24px;
+ background:linear-gradient(145deg,#45504e,#303b3e 72%);border-color:#9a9981;
+ box-shadow:0 18px 45px #10191cdf,inset 0 0 0 3px #d4d1a829,inset 0 -3px 0 #151f22;
+}
+.warehouse-rack h2 {margin-bottom:9px}
+.warehouse-rack .x {width:63px;height:63px}
+.warehouse-rack .shelf-meta {gap:8px;margin:9px 0}
+.warehouse-rack .shelf-meta span {
+ padding:5px 12px;color:#f9edcf;
+ background:#283538;border-color:#828d7a;font-size:24px;white-space:nowrap;
+}
+.warehouse-rack .shelf-copy {color:#e3dfcf;font-size:24px!important;line-height:1.3}
+.warehouse-rack .shelf-grid {
+ gap:6px;padding:8px;border-color:#8f967d;
+ background:linear-gradient(145deg,#263438,#172326);
+ box-shadow:inset 0 0 0 2px #151f22,inset 0 4px 10px #12191bcc;
+}
+.warehouse-rack .shelf-slot {
+ height:122px;min-height:0;color:#f7edcf;
+ background:linear-gradient(160deg,#222f32,#334143);border-bottom:3px solid #777b66;
+ box-shadow:inset 0 4px 12px #0b1316b8;
+}
+.warehouse-rack .shelf-slot .scene-cubby {opacity:.76;filter:brightness(.83)}
+.warehouse-rack .shelf-slot .slot-empty {font-size:21px;bottom:8px;color:#f4ebd2}
+.warehouse-rack .shelf-slot.filled {border-bottom-color:#a09d7f}
+.warehouse-rack .shelf-slot.filled .art {scale:.93}
+.warehouse-rack .shelf-slot.sealed {opacity:.67}
+.warehouse-rack .shelf-slot.expand {box-shadow:inset 0 0 0 1px #c4a873,inset 0 4px 11px #1d2219}
+.warehouse-rack .shelf-exit {min-height:83px;border-color:#909586;background:linear-gradient(155deg,#4c5955,#303d3b)}
+.warehouse-rack .shelf-exit .scene-symbol {width:62px;height:62px}
+
+/* Keep story text anchored and visually separate from its advance instruction. */
+.vn-scene:not(.vn-prologue) .vn-copy {line-height:1.42;text-wrap:pretty}
+.vn-scene:not(.vn-prologue) .vn-count {color:#ddc49f}
+.vn-scene:not(.vn-prologue) .vn-hint {color:#f4dfb8}
+.vn-scene:not(.vn-prologue) .vn-box:focus-visible {
+ outline:2px solid #f0bf82;outline-offset:-5px;
+}
+@media(max-height:660px),(max-width:350px) {
+ .storm-room .scene-control.walk-nav .scene-symbol {width:54px;height:54px}
+ .storm-room .task-nav-caption {font-size:25px}
+ .storm-room .taskline {font-size:31px}
+ .clean-board .req .qty {font-size:23px}
+ .clean-board .cardhead {font-size:26px}
+ .clean-board .detailhint,.clean-board .detail .empty {font-size:25px}
+ .warehouse-rack .shelf-slot .slot-empty {font-size:23px}
+}
+/* The first story delivery doesn't squeeze its action beside a repeated label. */
+.clean-board .card.electric.ready .done {width:100%}
+
+/* Order rail is predictable when swiping, merging and returning from routes. */
+.clean-board .rack{scroll-padding-inline:5px}
+.clean-board .navorders .orders-indicator{min-width:89px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clean-board .navorders button:disabled{opacity:.36;box-shadow:none;cursor:default}
+.clean-board .req:focus-visible,.clean-board .cardfoot .done:focus-visible,.clean-board .navorders button:focus-visible{outline:3px solid #f6cb80;outline-offset:2px}
+
+/* Keep the same scene destinations and ending when the device cannot start 3D. */
+.roomFallback.fallback-window{filter:none;background:linear-gradient(180deg,#16243115 30%,#121e28 77%),var(--house-before) center/cover}
+.fallback-nav{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:10px}
+.fallback-nav .scene-control{min-height:104px;min-width:0;font-size:25px;padding:8px}
+.fallback-nav .scene-control[aria-current="location"]{border-color:#ddba7e}
+.fallback-nav .scene-caption{min-width:0;line-height:1.2;white-space:normal}
+.fallback-lights{position:absolute;top:39%;left:18%;width:62%;display:flex;justify-content:space-around}
+.fallback-lights i{width:12px;height:8px;background:#ffe6a5;box-shadow:0 0 18px 7px #f8ab50c7;animation:reply-window .55s both}
+.fallback-lights i:nth-child(2){animation-delay:.38s;translate:0 15px}
+.fallback-lights i:nth-child(3){animation-delay:.79s;translate:0 -7px}
+@keyframes reply-window{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fallback-lights i{animation:none}}
+
+/* A match is discoverable by tap as well as by drag; pager nudges never move the rail. */
+.clean-board .cell.match:not([data-drop]) {box-shadow:inset 0 0 0 2px #dce7af;background:radial-gradient(ellipse at 50% 42%,#586c53,#374942)}
+.clean-board .cell.match:not([data-drop])::after {content:"＋";position:absolute;right:3px;top:3px;display:grid;place-items:center;width:24px;height:23px;border-radius:5px;background:#dce7af;color:#273629;font-size:18px;font-weight:900;line-height:1}
+.clean-board .navorders button.behind-ready {color:#ffe1aa;border-color:#d1a771;background:#4d3b2c;box-shadow:inset 0 0 0 1px #9f784d}
+
+.panel .recipe-arrow {display:grid;gap:0;justify-items:center;min-width:38px;font-size:16px;color:#e0cba4;line-height:1.05}
+.recipe-arrow b {font-size:28px;color:#d9a96e}
+.panel .recipe-demand {font-weight:730;color:#ffe0a9}
+.panel .recipe-note {color:#ffe0a9}
+.panel .recipe-tip {color:#c6c6b8}
+
+/* Shoulder, neck and hat have separate pivots. All masks use the source
+   aspect ratio so the atlas landmarks line up at every viewport scale. */
+.portrait-rig {width:200%;transform:scale(.5);transform-origin:0 0}
+:is(.clean-board,.dispatch-people) .commissioner .bust {
+ position:relative;aspect-ratio:3/4;height:auto;transform-origin:50% 71%;
+ display:block;width:100%;
+ --atlas:var(--cast);--side:0%;
+}
+:is(.clean-board,.dispatch-people) .commissioner.lina .bust {--atlas:var(--lina-sprite)}
+:is(.clean-board .ready,.dispatch-people.ready) .commissioner.lina .bust,:is(.clean-board,.dispatch-people) .commissioner.zhou .bust {--side:100%}
+:is(.clean-board,.dispatch-people) .commissioner .bust:before,.portrait-head,.neck,.flask {
+ position:absolute;inset:0;display:block;transform-origin:50% 39%;
+}
+:is(.clean-board,.dispatch-people) .commissioner .bust:before,.portrait-head,.flask {
+ content:"";background:var(--atlas) var(--side) top / 200% 100% no-repeat;
+}
+:is(.clean-board,.dispatch-people) .commissioner .bust:before {mask-image:linear-gradient(transparent 33%,black 35%)}
+.portrait-head {mask-image:linear-gradient(black 36%,transparent 45%)}
+.features {position:absolute;display:block;height:auto}
+.flask {mask-image:radial-gradient(ellipse 25% 32% at 61% 84%,black 68%,transparent 100%)}
+@media(prefers-reduced-motion:no-preference){
+ .commissioner .bust {animation:commission-breath var(--pace) ease-in-out var(--phase) infinite}
+ .commissioner .neck {animation:commission-drift 8.7s ease-in-out var(--drift) infinite}
+ .commissioner.child .bust {animation-name:young-breath}
+ .delivering .commissioner.child .flask {animation:raise-cup 1000ms both}
+ .delivering .public-order .scene-symbol {animation:supply-received 810ms ease-out both;transform-origin:50% 90%}
+ @keyframes supply-received {0%,100%{translate:0}30%{translate:0 4px;scale:1.025 .966}57%{translate:0 -4px}}
+ .delivering .commissioner:before {content:"";position:absolute;inset:5px -15px 0;background:radial-gradient(ellipse closest-side,#ffd7a062 27%,#ffe7b84d 65%,transparent);animation:receipt-light 1050ms both}
+ .delivering .receipt-check {animation:stamp-in 340ms ease-out both}
+ .delivering .receipt-line {animation:receive-in 265ms ease-out both}
+ .delivering {animation:order-exit 170ms 1045ms ease-in both}
+}
+.clean-board .delivering .sealed-tag {font-size:0;background:#264e46;color:#f0dfb1}
+.clean-board .delivering .sealed-tag:after {content:"✓";font:700 34px/1 system-ui}
+@keyframes commission-breath {
+ 0%,100% {scale:1 1}
+ 41% {scale:1.009 1.016}
+ 76% {scale:1.002 1.002}
+}
+@keyframes young-breath {0%,100% {scale:1} 43% {scale:1.014 1.022}}
+@keyframes commission-drift {0%,100%{rotate:-.65deg}32%{rotate:1.05deg}57%{rotate:.25deg}79%{rotate:-1.2deg}}
+@keyframes raise-cup {0%,100%{translate:0 0}45%,69%{translate:-2px -22px}}
+@keyframes receipt-light {0%,100%{opacity:0}40%{opacity:1}}
+@keyframes stamp-in {0%{scale:1.7;rotate:-20deg;opacity:0}65%{scale:.93;opacity:1}100%{scale:1}}
+@keyframes receive-in {from{translate:0 6px;opacity:.1}to{translate:0 0;opacity:1}}
+@keyframes order-exit {to{opacity:0}}
+
+/* Dispatch desk: requester, supplies, single action and a receipt in place. */
+.clean-board .sender-name {
+ position:absolute;left:2px;bottom:calc(100% + 13px);
+ z-index:1;font-weight:750;font-size:20px;letter-spacing:1.4px;color:#ffebc5;
+ padding:4px 11px 4px 10px;line-height:1.15;background:linear-gradient(95deg,#12242eef,#1b3039da);
+ border-left:3px solid #dfb779;border-radius:2px 6px 6px 2px;
+ box-shadow:0 2px 5px #071b30a6;
+}
+.clean-board .cardhead b {padding:4px 9px;border-radius:5px}
+.clean-board .card.tip:not(.electric) .cardhead b {color:#184139;background:#afbea1}
+.clean-board .card .req {border:1.5px solid #a7936c82;border-radius:8px}
+.clean-board .req:has(.enough) {border-color:#6080689c;background:linear-gradient(140deg,#b9c7a761,#a6ba8d99)}
+.clean-board .req:has(.enough) .qty:after {content:"✓";margin-left:5px;font-size:19px}
+.clean-board .qty {white-space:nowrap}
+.clean-board .req:has(.large-qty) .qty {font-size:19px}
+.clean-board .req:has(.large-qty) .qty:after {content:none}
+.clean-board .req:has(.large-qty) .req-name {font-size:18px}
+.clean-board .cardfoot {position:relative}
+.clean-board .cardfoot button.supply-route,.clean-board .cardfoot .secretCount {
+ height:62px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:22px;
+}
+.clean-board .cardfoot button.supply-route {width:100%;border-top:1px dashed #785c3e59;margin-top:7px}
+.route-chevron {font:650 29px/1 system-ui;color:#765535;margin-top:-3px}
+.clean-board .cardfoot .done {position:relative;font-weight:780;letter-spacing:1px}
+.clean-board .cardfoot .done:active {translate:0 2px;box-shadow:inset 0 3px 6px #62402388}
+.clean-board .card.ready {border-color:#d4aa69;box-shadow:0 0 0 2px #8a6440,0 3px 8px #111d23ca,inset 0 0 0 1px #fff8df}
+.clean-board .receipt-line {
+ display:flex;width:100%;gap:6px;align-items:center;color:#f4f0d8;font-size:21px;
+ background:linear-gradient(113deg,#284c45,#346557);box-shadow:inset 0 2px 3px #122c2c77;
+ padding:0 11px;border-radius:8px;height:62px;white-space:nowrap;
+}
+.receipt-check {display:grid;place-items:center;color:#244339;background:#f2d393;width:31px;height:31px;border-radius:50%;font-size:22px;font-weight:900}
+.reward-kind {margin-left:auto;color:#ffe4a9;font-weight:800}
+.dispatch-progress {font-size:21px;font-weight:650;color:#ded5bf;font-variant-numeric:tabular-nums}
+.clean-board .ticketbar {justify-content:flex-start}
+.clean-board .ticketbar .navorders:empty {display:none}
+.clean-board .navorders,.clean-board .board-goal,.dispatch-progress {margin-left:auto}
+.clean-board .timer {font-variant-numeric:tabular-nums;background:#1c2a2e;border-color:#63746e;padding:5px 12px;color:#f8e6c0;border-radius:7px}
+.clean-board .timer:before {
+ content:"";display:inline-block;width:17px;height:17px;border:2px solid currentColor;border-radius:50%;
+ background:linear-gradient(currentColor,currentColor) 50% 3px/2px 7px no-repeat,linear-gradient(currentColor,currentColor) 9px 8px/5px 2px no-repeat;
+ margin:0 9px 0 0;vertical-align:-3px;
+}
+.clean-board .timer.compact {font-size:20px;padding-inline:7px}
+.clean-board .timer.compact + .board-goal .back-to-light {font-size:20px;padding-inline:8px}
+.clean-board .timer.rush {color:#fff3d3;background:#873d29;border-color:#d6ab74}
+
+/* City lights at shoulder level with a darker continuation below a single order. */
+#stage .clean-board {background:linear-gradient(#1b2a36,#202d31 28%,#1a262d 77%,#172328)}
+#stage .clean-board .outlook {background-position:center -126px}
+.clean-board .outlook:after {height:290px;background:linear-gradient(transparent,#17253170 30%,#202d31 61%)}
+.clean-board .board {background:linear-gradient(135deg,#586560,#314248 27%,#293b40 78%,#374649)}
+.clean-board .cell:not(.lit):not([data-drop]) {
+ background:radial-gradient(ellipse at 52% 130%,#32434866,transparent 85%),linear-gradient(150deg,#1b282e,#25343a);
+ box-shadow:inset 0 3px 6px #101b22b0,0 1px 0 #aec3bf32;
+}
+.clean-board .cell.lit:not(.selected):not(.tool):not(.match):not([data-drop]) {
+ background:radial-gradient(ellipse at 50% 8%,#56625d,#354547 65%,#2c3c42);
+ border-color:#74887f7a;
+}
+.clean-board .cell.tool:not([data-drop]):before {
+ content:"";position:absolute;bottom:4px;right:6px;width:17px;height:23px;
+ background:linear-gradient(125deg,#fff5ca,#efb25f);
+ clip-path:polygon(45% 0,100% 0,66% 39%,100% 39%,18% 100%,37% 57%,0 57%);
+ z-index:1;
+}
+.clean-board .cell.tool:not(.selected):not([data-drop]) {
+ background:radial-gradient(ellipse at 50% 18%,#677660,#364842);
+ border-color:#aec19c;box-shadow:inset 0 1px 2px #e1eec84f,0 2px 3px #10202196;
+}
+.clean-board .cell .item-paint {filter:drop-shadow(1px 4px 3px #061515b3)}
+.clean-board .guidance {display:grid;gap:5px;min-width:0}
+.clean-board .guidance b {font-size:25px;color:#ffdda7;line-height:1.14}
+.clean-board .guidance span {font-size:22px;color:#ede6d2;line-height:1.13}
+.clean-board .detail:has(.supply-finder) {padding-inline:19px;gap:4px}
+.clean-board .detail .supply-finder {min-height:67px;padding-inline:13px;border:1px solid #c3a16b;border-radius:9px;background:linear-gradient(#66533d,#413828);color:#ffedc9;font-size:23px;font-weight:720}
+.clean-board .detailtitle .micro {font-size:21px;min-width:80px}
+.clean-board .detailtitle b {margin-right:auto;color:#ffdda7}
+.clean-board .detailtitle .micro:last-child:not(:nth-child(2)){color:#f5c8b6;background:#423b38;border-color:#866c60}
+.route-panel {background:linear-gradient(153deg,#3a4c4e,#233239 68%);border-color:#a4a48b}
+.route-panel .step {display:grid;justify-items:center;gap:3px;font-weight:700;font-size:20px}
+.route-panel .step small {font-size:17px;font-weight:600;color:#b4c8bf}
+.route-panel .step.target {background:#d09d5826;border-radius:7px;box-shadow:0 0 0 1px #c8a26999}
+.route-panel .step.target small {color:#f1d7af}
+.route-panel .route {padding-block:26px;background:#152428b3}
+.route-panel .step .art {margin:4px auto}
+.route-panel .recipe-arrow {font-size:17px}
+
+@media (prefers-reduced-motion:no-preference){
+ .clean-board .order-just-ready .sender-name {animation:call-name 640ms ease-out both}
+}
+@keyframes call-name {0%,100%{color:#ffebc5}35%{color:white;box-shadow:0 0 15px #f1bb68b8}}
+.clean-board .cardfoot button.supply-route:hover {color:#784113}
+.clean-board .supply-route:focus-visible,.clean-board .supply-finder:focus-visible {outline:3px solid #be8041;outline-offset:-2px}
+.clean-board .detail .guidance span {overflow-wrap:anywhere}
+
+/* Returned supplies, using the same character rig as the corresponding receipts. */
+.dispatch-people {position:absolute;inset:auto 0 100%;height:320px}
+.dispatch-people .commissioner {bottom:0;transform-origin:center bottom;transform:translateX(-50%) scale(1.52)}
+.dispatch-people .commissioner:first-child {left:28%}
+.dispatch-people .commissioner:last-child {left:72%}
+.dispatch-people .commissioner:only-child {left:50%}
+.dispatch-people:has(>.commissioner:nth-child(3)) .commissioner {transform:translateX(-50%) scale(1.26)}
+.dispatch-people:has(>.commissioner:nth-child(3)) .commissioner:first-child {left:19%}
+.dispatch-people:has(>.commissioner:nth-child(3)) .commissioner:nth-child(2) {left:81%}
+.dispatch-people:has(>.commissioner:nth-child(3)) .commissioner:last-child {left:50%}
+.completed-docket:before {z-index:1}
+.completed-docket .dispatch-stamp {top:40px}
+.completed-docket .dispatch-copy {font-size:26px}
+.completed-docket .order-report {display:flex;justify-content:space-between;gap:12px;margin:26px 0}
+.order-report .line {display:grid;flex:1;gap:6px;padding:13px 19px;border:1px solid #b5a17d;border-radius:8px;background:#f7eed04f;color:#64543a;font-size:23px}
+.order-report .line b {font-size:30px;color:#295349;line-height:1.1}
+
+
+/* The next story goal is primary on both an individual delivery and the
+   end-of-batch docket. Keep the remaining orders available on request. */
+.clean-board .ticketbar .back-to-light {
+ min-height:44px;border-color:#e6bd80;color:#ffe2ab;background:linear-gradient(110deg,#63482e,#44301f);
+ font-size:23px;padding:2px 18px;letter-spacing:1px;
+}
+.clean-board .ticketbar .timer.compact + .board-goal .back-to-light {font-size:21px;padding:2px 8px}
+.task-offer.panel {
+ width:618px;padding:39px 34px 35px 200px;
+ background:linear-gradient(130deg,#f4e9d1,#e1cfac 88%);color:#2f271e;
+ box-shadow:0 12px 40px #061017a6,inset 0 0 0 4px #fff1d2,inset 0 0 0 6px #bca27d;
+ border:2px solid #8e7958;border-radius:13px;
+}
+.task-offer.panel .eyebrow {font-size:23px;font-weight:760;color:#2a574d;letter-spacing:1px;line-height:1.25;margin:0 0 10px}
+.task-offer.panel h2 {font-size:39px;line-height:1.18;margin:0 0 12px;padding:0}
+.task-offer.panel .task-note {font-size:24px;font-weight:560;color:#584833;line-height:1.4;min-height:67px;margin:0}
+.task-offer.panel .x {width:58px;height:58px;top:10px;right:10px;background:transparent;box-shadow:none;color:#6d5d46;border:0;font-size:39px}
+.task-offer.panel .actions {margin:24px 0 0 -166px;padding-top:24px;border-top:2px dashed #9f886284;gap:14px}
+.task-offer.panel .physical {min-height:86px}
+.task-offer.panel .physical.alt {flex:1 1 0}
+.task-offer.panel .go-build {flex:1.52 1 0}
+.task-art {position:relative;flex:none;width:96px;height:96px}
+.task-art .scene-symbol,.task-art .item-paint {width:100%;height:100%;filter:drop-shadow(0 5px 4px #35251252)}
+.task-offer .task-art {position:absolute;width:150px;height:150px;left:30px;top:46px}
+.result-task {display:flex;align-items:center;gap:21px;padding:9px 19px;border-radius:10px;background:linear-gradient(117deg,#284741,#365850);border:2px solid #38534b;box-shadow:inset 0 2px 6px #1e292855}
+.task-summary {display:grid;gap:3px;text-align:left}
+.task-summary small {font-size:22px;color:#e8dfc8;font-weight:620}
+.task-summary b {font-size:32px;color:#ffdaa1;line-height:1.2}
+.with-task .dispatch-actions {grid-template-columns:1fr 1.5fr}
+.with-task .dispatch-actions .dispatch-next {
+ color:#fff0d0;background:linear-gradient(150deg,#505d58,#2c393c);
+ border-color:#7a8275;box-shadow:0 4px 0 #222f32,inset 0 1px 1px #b8c0b0;
+}
+.with-task .dispatch-actions .scene-symbol {width:57px;height:57px}
+.task-offer.panel .go-build,.dispatch-actions .dispatch-build {
+ font-size:28px;font-weight:780;background:linear-gradient(155deg,#f9c57d,#db9554);
+ color:#332110;border:1px solid #b57940;box-shadow:0 4px 0 #784923,inset 0 2px 2px #ffdda7;
+}
+.task-offer .go-build:active,.dispatch-actions .dispatch-build:active {translate:0 2px}
+.task-offer button:focus-visible,.with-task .dispatch-actions button:focus-visible {outline:4px solid #6e4920;outline-offset:4px}

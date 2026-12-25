@@ -1,0 +1,15 @@
+const a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),G=require('../game.js');
+const store={key:null,payload:null,getItem(key){return key===this.key?this.payload:null},setItem(key,value){this.key=key;this.payload=value},removeItem(key){if(key===this.key)this.payload=null}};
+const R=vm.runInNewContext(fs.readFileSync('run-storage.js','utf8')+'\nRunStorage');
+const game=G.start(1000,0), freezer=game.cells.indexOf('box');
+game.wallet=100000;const i=G.generate(game,freezer).loc;G.stock(game,i);game.wallet=0;
+const due=game.orders[0].until;
+a.equal(R.save(store,game),true);
+const restored=R.read(store,G);
+a.equal(restored.orders[0].until,due);a.equal(restored.level,1);a.equal(restored.stock[0],'cash');a.equal(restored.cells.filter(Boolean).length,11);
+a.equal(JSON.stringify(restored.cells),JSON.stringify(game.cells));G.retrieve(restored,0);
+game.cells.splice(19,1,'fan');R.save(store,game);a.equal(R.read(store,G),null);
+store.payload='bad';a.equal(R.read(store,G),null);
+a.equal(R.reset(store),true);a.equal(R.read(store,G),null);
+a.equal(R.save({setItem(){throw new Error('no write')}},game),false);
+console.log('PASS 续玩恢复棋盘、仓库及原有倒计时；拒绝破损存档；重开清理');
