@@ -9,7 +9,18 @@ vm.runInNewContext(fs.readFileSync('house-model.js','utf8')+'\n'+fs.readFileSync
  let homes=0;function home(){homes++}
  houseStorage.setItem('shelter-winter-board-v1','previous');
  const old=s;lock=true;restartGame();assert.equal(s,old);assert.equal(homes,0);
- lock=false;restartGame();
+ // Simulate the two-step reset from the ending, including cancellation.
+ const choices=new Map();
+ function node(){return {append(){},prepend(){},setAttribute(){},classList:{add(){}}}}
+ function button(name,fn){choices.set(name,fn)}
+ function panel(){choices.clear();return node()}
+ function close(){}
+ function sceneSymbol(){}
+ lock=false;trialEnd();
+ choices.get('重置剧情')();choices.get('取消')();
+ assert.equal(s,old);assert.equal(house.tokens,4);assert.equal(homes,0);
+ assert.equal(houseStorage.getItem('shelter-winter-board-v1'),'previous');
+ choices.get('重置剧情')();choices.get('确认重置')();
  assert.equal(s,null);assert.equal(sel,null);assert.equal(homes,1);assert.equal(combo+lastMerge+rackOffset,0);
  assert.equal(JSON.stringify(House.read(houseStorage)),JSON.stringify({tokens:0,component:0,built:[],seen:false}));
  assert.equal(LinaDialogue.next(house,linaSeen),'intro');assert.equal(LinaDialogue.read(houseStorage).length,0);

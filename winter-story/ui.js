@@ -40,7 +40,7 @@ function crop(k){
  return host;
 }
 function animate(e,frames,time,delay=0){if(!motion()||!e?.animate)return Promise.resolve();return e.animate(frames,{duration:time,delay,easing:'ease-out',fill:'none'}).finished.catch(()=>{})}
-function setScreen(name,cls=''){if(screen==='board')OrderPortraits.stop(rack);if(screen==='result')OrderPortraits.stop(scene.querySelector('.dispatch-people'));modalTrigger=null;delete stage.dataset.cinematic;if(screen==='home')teardownRoom();dialogueExit=null;layer.classList.remove('vn-open');screen=name;scene.inert=false;stage.dataset.view=name;scene.className=cls;scene.replaceChildren();layer.replaceChildren();fx.replaceChildren();notice.classList.remove('on');cancelAnimationFrame(wave);wave=0;gesture=null}
+function setScreen(name,cls=''){if(screen==='board')OrderPortraits.stop(rack);if(screen==='result')OrderPortraits.stop(scene.querySelector('.dispatch-people'));modalTrigger=null;delete stage.dataset.cinematic;if(screen==='home')teardownRoom();activeDialogue=null;layer.classList.remove('vn-open');screen=name;scene.inert=false;stage.dataset.view=name;scene.className=cls;scene.replaceChildren();layer.replaceChildren();fx.replaceChildren();notice.classList.remove('on');cancelAnimationFrame(wave);wave=0;gesture=null}
 function backdrop(active=false){audio?.scene('board');audio?.weather({gust:.25,draft:false});const e=node('div','outlook');scene.prepend(e);if(active&&!media.matches){const c=node('canvas','weather');c.width=852;c.height=280;c.setAttribute('aria-hidden','true');e.append(c);const ctx=c.getContext('2d');let last=-100;function f(t){if(!c.isConnected)return;if(!document.hidden&&t-last>33){paintSnow2d(ctx,t);last=t}if(media.matches)ctx.clearRect(0,0,852,280);wave=requestAnimationFrame(f)}wave=requestAnimationFrame(f)}}
 function panel(title,eyebrow='避难所 · 调度终端',closeFn=close){
  const p=node('section','panel');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-label',title);p.tabIndex=-1;
@@ -481,5 +481,12 @@ function levelResult(){
  if(motion())animate(mark,[{opacity:0,scale:1.22,rotate:'-11deg'},{opacity:1,scale:.96,rotate:'-7deg',offset:.67},{opacity:1,scale:1,rotate:'-8deg'}],350);
  if(screenId==='result')h.setAttribute('tabindex','-1');h.focus({preventScroll:true});
 }
-document.addEventListener('keydown',e=>{if(e.key!=='Escape'||lock)return;if(dialogueExit){dialogueExit();return}if(layer.childElementCount){if(!s?.pending)close()}else if(screen!=='home')home()});
+// Capture once across the viewport, including the margins around the scaled
+// stage. A click opening a dialogue has already passed this handler.
+document.addEventListener('click',e=>{
+ if(!activeDialogue||soundSwitch.contains(e.target))return;
+ e.stopPropagation();
+ activeDialogue.advance();
+},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||lock)return;if(activeDialogue){activeDialogue.finish();return}if(layer.childElementCount){if(!s?.pending)close()}else if(screen!=='home')home()});
 

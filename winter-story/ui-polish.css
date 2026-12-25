@@ -455,3 +455,8 @@
 .trial-end.panel .actions .alt{color:#493b2e;background:#fff4de94;border:2px solid #ab9472;box-shadow:0 3px 0 #aa916b}
 .trial-end.panel h2{font-size:38px}
 .trial-end.panel:focus{outline:none}
+
+html:has(#layer.vn-open),#layer.vn-open .vn-scene {
+ cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ -webkit-user-select:none;user-select:none;
+}
