@@ -1,0 +1,7 @@
+Character facial topology and shape targets: MakeHuman official assets (CC0 1.0).
+Base: https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj
+Morph data: MakeHuman official macrodetails directory, Asian female young/old,
+Asian male old, Asian male or female child, used only as head and hand asset geometry deltas.
+License: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+The game contains reduced head and hand meshes, not any MakeHuman GPL application code.
+Custom coats, hair, accessories and room models by this project.
