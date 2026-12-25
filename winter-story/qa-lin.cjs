@@ -4,7 +4,7 @@ const fs=require('fs');
 let h=fs.readFileSync('dist/qa-portrait-fixture.html','utf8')
  .replace('灯火未熄｜寒冬第一夜','灯火未熄｜林姨 · 室内模型')
  .replace("facing==='hall'?56","facing==='hall'?64")
- .replace("hosts.draw({eye,mains,backup,t,active,","hosts.draw({eye,mains,backup,t:reviewTime(t),active:true,")
+ .replace("hosts.draw({eye,mains,backup,t,active,roam,","hosts.draw({eye,mains,backup,t:reviewTime(t),active:true,roam:false,")
  .replace("const G=Game;", `let previewRun=!matchMedia('(prefers-reduced-motion: reduce)').matches,previewAt=0,previewStart=performance.now();
  function reviewTime(t){return previewAt+(previewRun?Math.max(0,t-previewStart):0)}
  const G=Game;`)

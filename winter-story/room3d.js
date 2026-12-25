@@ -672,7 +672,7 @@ const Room3D=(()=>{
    hits=core.hits;
   }
   const quality=RoomQuality.create();
-  let previous=0,paused=false;const paint=t=>{
+  let previous=0,paused=false,occupants=0,wide=0;const paint=t=>{
    if(!live||!canvas.isConnected)return;frame=requestAnimationFrame(paint);
    if(document.hidden||stage.dataset.cinematic==='prologue'){if(!paused)quality.pause();previous=0;paused=true;return;}
    if(paused){paused=false;strikeAt=Math.max(strikeAt,t+4700);}
@@ -681,7 +681,10 @@ const Room3D=(()=>{
    const r=canvas.getBoundingClientRect(),dpr=Math.max(.88,Math.min(devicePixelRatio||1,1.65)*quality.scale()),w=Math.max(1,Math.min(1050,Math.round(r.width*dpr))),h=Math.max(1,Math.min(1650,Math.round(r.height*dpr)));
    aspect=w/h;
    const elapsed=previous?Math.min(125,t-previous):16.7;previous=t;
-   travel(t);const smooth=motion()?1-Math.exp(-elapsed/78):1;theta+=(tx-theta)*smooth;pitch+=(ty-pitch)*smooth;zoom+=(tz-zoom)*smooth;const facing=trip?.to||station;fovBase+=((facing==='hall'?56:facing==='window'?64:59)-fovBase)*smooth;vf=fovBase+zoom*7;
+   travel(t);const smooth=motion()?1-Math.exp(-elapsed/78):1;theta+=(tx-theta)*smooth;pitch+=(ty-pitch)*smooth;zoom+=(tz-zoom)*smooth;const facing=trip?.to||station;fovBase+=((facing==='hall'?56:facing==='window'?64:59)-fovBase)*smooth;// Leave space on both sides of the rug when the cast grows.
+   const group=facing==='hall'&&comparison===null&&occupants>1;
+   wide+=((group?1:0)-wide)*smooth;
+   vf=fovBase+zoom*7+wide*12;
    const stormActive=motion()&&comparison===null;
    if(stormActive&&t>=strikeAt){
     lastStrike=t;strikeSerial++;localAudioStrike=++audioStormSerial;strikeAt=t+[17900,22900,19300,24500][strikeSerial%4];
@@ -693,18 +696,18 @@ const Room3D=(()=>{
    if(typeof GameAudio!=='undefined'&&comparison===null)GameAudio.weather({draft:!house.built.includes('window'),gust:calm,strike,serial:localAudioStrike});
    const phase=!motion()?'still':calm>.50?'gust':'flurries';if(canvas.dataset.snow!==phase)canvas.dataset.snow=phase;
    eye=[pose.p[0],pose.p[1],pose.p[2]];
-   const d=sub(pose.look,pose.p),size=Math.hypot(d[0],d[2]),yaw=Math.atan2(d[0],-d[2])+theta;
+   const d=sub(pose.look,pose.p),size=Math.hypot(d[0],d[2]),yaw=Math.atan2(d[0],-d[2])+theta+wide*.071;
    const target=[eye[0]+Math.sin(yaw)*size,eye[1]+d[1]+pitch,eye[2]-Math.cos(yaw)*size];zaxis=view(eye,target);
    mainGlow+=(((comparison===null&&mains())?1:0)-mainGlow)*(motion()?1-Math.exp(-elapsed/105):1);lampGlow+=(((comparison===null?house.built.includes('power'):comparison)?1:0)-lampGlow)*(motion()?1-Math.exp(-elapsed/148):1);
    const replyAmount=replyAt===null||comparison!==null?0:motion()?clamp((t-replyAt-170)/1550,0,1):1;
    const replyState=replyAmount>=.84?'lit':replyAt!==null?'waiting':'off';
    if(canvas.dataset.reply!==replyState)canvas.dataset.reply=replyState;
-   backend.draw({eye,look:target,vf,width:w,height:h,mains:mainGlow,backup:lampGlow,calm,t,active:stormActive,strike,site:Winter.strikeSites[Math.max(0,strikeSerial)%4],serial:strikeSerial,focus:codes[focus]||0,goal:comparison===null?codes[objective]||0:0,compare:comparison!==null,replyAmount});
+   backend.draw({eye,look:target,vf,width:w,height:h,mains:mainGlow,backup:lampGlow,calm,t,active:stormActive,roam:!layer.childElementCount&&!trip,strike,site:Winter.strikeSites[Math.max(0,strikeSerial)%4],serial:strikeSerial,focus:codes[focus]||0,goal:comparison===null?codes[objective]||0:0,compare:comparison!==null,replyAmount});
    const power=lampGlow>.91?'lit':lampGlow<.09?'off':'changing';
    if(canvas.dataset.backup!==power)canvas.dataset.backup=power;
    if(markers)for(const id of Object.keys(markers)){const e=markers[id],p=project(Walk.anchor[id]);if(!p||p[0]<60||p[0]>660||p[1]<370||p[1]>1280||trip||((station==='window'||station==='view')&&id!=='window')){e.hidden=true;continue;}e.hidden=false;e.style.translate=Math.round(p[0])+'px '+Math.round(p[1])+'px';}
   };
-  function residents(people){backend.residents?.(people);}
+  function residents(people){occupants=people.length;backend.residents?.(people);}
   function ray(e){if(!zaxis)return null;const r=canvas.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width*2-1,ny=1-(e.clientY-r.top)/r.height*2,f=Math.tan(vf*Math.PI/360);return norm(add(add(mul(zaxis.x,nx*f*aspect),mul(zaxis.y,ny*f)),mul(zaxis.z,-1)));}
   function pick(e){const d=ray(e);if(!d)return '';let a='',min=Infinity;for(const hit of [...hits,...(backend.residentHits?.()||[])]){const t=rayHit(eye,d,hit.lo,hit.hi);if(t<min){min=t;a=hit.id}}return a;}
   listen('pointerdown',e=>{if(e.button!==0||click||trip||comparison!==null)return;click={id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty,moved:false};canvas.setPointerCapture(e.pointerId);});

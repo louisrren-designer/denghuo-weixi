@@ -257,7 +257,7 @@ const RoomLighting=(()=>{
   }
   let width=0,height=0,shadowTime=-Infinity;const target=new T.Vector3();
   function setSize(w,h){if(w!==width||h!==height){width=w;height=h;renderer.setSize(w,h,false);}}
-  function draw({eye,look,vf,width,height,mains,backup,calm,t,active,strike,site,serial,focus,goal,compare,replyAmount}){
+  function draw({eye,look,vf,width,height,mains,backup,calm,t,active,roam,strike,site,serial,focus,goal,compare,replyAmount}){
    setSize(width,height);
    const aspect=width/height;if(camera.aspect!==aspect||camera.fov!==vf){camera.fov=vf;camera.aspect=aspect;camera.updateProjectionMatrix();}
    camera.position.fromArray(eye);target.fromArray(look);camera.lookAt(target);camera.updateMatrixWorld();
@@ -278,7 +278,7 @@ const RoomLighting=(()=>{
     if(a===1){panelAt=0;uniforms.uDraft.value=0;redraw();}
    }
    snow.visible=active;clothUniform.value=active&&draftOpen?.26+calm*.74:0;clothClock.value=t/1000;
-   if(hosts.draw({eye,mains,backup,t,active,flash:strike.light,compare}))redraw();
+   if(hosts.draw({eye,mains,backup,t,active,roam,flash:strike.light,compare}))redraw();
    // Refresh moving silhouettes at a bounded cadence on faster devices.
    if(active&&Number(canvas.dataset.quality)<2&&t-shadowTime>180){redraw();shadowTime=t;}
    lights.value.set(mains,backup);

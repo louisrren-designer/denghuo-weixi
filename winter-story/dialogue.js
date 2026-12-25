@@ -64,6 +64,7 @@ const linaSeen=LinaDialogue.read(houseStorage);
 let dialogueExit=null;
 function linaTalk(name=LinaDialogue.current(house,linaSeen),preview=false,aside=null){
  if(screen!=='home'||layer.childElementCount||headingThere||!LINA)return;
+ const ending=!preview&&!aside&&name==='watch'&&!linaSeen.includes(name);
  const opening=name==='prologue',ch=LinaDialogue.chapters[name],lines=aside?[{...aside}]:LinaDialogue.linesFor(house,name);let index=0;
  if(opening)audio?.scene('intro');else audio?.play('dialogue');
  const trigger=document.activeElement;
@@ -75,7 +76,7 @@ function linaTalk(name=LinaDialogue.current(house,linaSeen),preview=false,aside=
   if(dialogueExit!==finish)return;dialogueExit=null;if(!preview)LinaDialogue.finish(houseStorage,linaSeen,name);
   if(opening){delete stage.dataset.cinematic;audio?.scene(house.built.includes('power')?'warm':'home');if(!preview)afterOpening();}
   layer.classList.remove('vn-open');scene.classList.remove('vn-behind');close();if(trigger?.matches?.('button')&&trigger.isConnected)trigger.focus({preventScroll:true});
-  if(!preview){setRoomText();requestAnimationFrame(cueLina);}
+  if(!preview){setRoomText();if(ending)trialEnd();else requestAnimationFrame(cueLina);}
  }
  function advance(){audio?.play('dialogue');if(index>=lines.length-1)return finish();index++;paint();}
  box.tabIndex=0;box.setAttribute('role','button');box.setAttribute('aria-labelledby','vnLine');box.setAttribute('aria-describedby','vnHint');box.addEventListener('click',advance);
@@ -83,7 +84,7 @@ function linaTalk(name=LinaDialogue.current(house,linaSeen),preview=false,aside=
  function paint(){const item=lines[index];title.textContent=item.who;copy.textContent=item.words;
  if(opening&&motion())for(const el of [title,copy]){el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:0,translate:'0 3px'},{opacity:1,translate:'0 0'}],{duration:340,easing:'ease-out'});}
  portrait.className='vn-figure speaker-'+item.face;portrait.setAttribute('aria-label',item.who+'的立绘');
- indexLabel.textContent=String(index+1).padStart(2,'0')+' / '+String(lines.length).padStart(2,'0');buttons.lastChild.textContent=index===lines.length-1?(opening&&!preview?'点击进入第一幕':'点击返回'):'点击继续';}
+ indexLabel.textContent=String(index+1).padStart(2,'0')+' / '+String(lines.length).padStart(2,'0');buttons.lastChild.textContent=index===lines.length-1?(opening&&!preview?'点击进入第一幕':ending?'结束剧情':'点击返回'):'点击继续';}
  view.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Enter'||e.key===' '){e.preventDefault();if(e.key==='Tab')box.focus({preventScroll:true});else advance();}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish();}});
  dialogueExit=finish;scene.inert=true;scene.classList.add('vn-behind');notice.textContent='';notice.classList.remove('on');layer.classList.add('vn-open');layer.replaceChildren(view);paint();box.focus({preventScroll:true});
 }
@@ -103,4 +104,29 @@ function confirmGameReset(){
  p.append(node('p','','剧情、关卡、订单、棋盘、仓库和家园建设进度都会清空。你会从序章和第一关重新开始，此操作无法撤销。'));
  acts(p,[['取消',chapterMenu,true],['确认重新开始',restartGame]]);
  p.querySelector('.actions button').focus({preventScroll:true});
+}
+
+// Story replay leaves the merge run, inventory and account of supplies intact.
+function trialEnd(confirming=false){
+ const p=panel(confirming?'重置剧情？':'试玩剧情已结束','灯火未熄  ·  寒冬第一夜',confirming?()=>trialEnd():close);
+ p.classList.add('task-offer','trial-end');
+ const art=node('div','task-art');art.append(sceneSymbol('house'));p.prepend(art);
+ const hint=node('p','task-note',confirming?'从序章重新建设家园，返还电源和建材。保留关卡、订单、棋盘与仓库。':'您可以继续合成，或者重置剧情。');
+ hint.id='trial-note';p.setAttribute('aria-describedby',hint.id);p.append(hint);
+ const row=node('div','actions');
+ if(confirming){
+  row.append(button('取消',()=>trialEnd(),'physical alt'),button('确认重置',()=>{
+   if(!p.isConnected||lock)return;
+   house.tokens+=house.built.filter(k=>k!=='power').length;
+   if(house.built.includes('power'))house.component=1;
+   house.built=[];house.seen=false;saveHouse();
+   LinaDialogue.reset(houseStorage,linaSeen);home();
+  },'physical go-build'));
+ }else{
+  row.append(button('重置剧情',()=>trialEnd(true),'physical alt'),button('继续合成',()=>{
+   if(s?.result&&!s.pending&&G.nextLevel(s)){sel=null;rackOffset=0;persistRun()}
+   enterBoard();
+  },'physical go-build'));
+ }
+ p.append(row);
 }

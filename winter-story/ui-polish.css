@@ -20,7 +20,7 @@
 .storm-room .taskline {
  flex:1;min-width:0;padding:3px 0 3px 6px;
  color:#ffe8be;font-size:30px;line-height:1.23;letter-spacing:0;
- overflow-wrap:anywhere;text-wrap:pretty;
+ overflow-wrap:anywhere;text-wrap:balance;
 }
 .storm-room .walk-actions {grid-template-columns:minmax(0,1fr) minmax(0,1.34fr) minmax(0,1fr);gap:8px}
 .storm-room .scene-control.walk-nav {
@@ -200,7 +200,7 @@
 .warehouse-rack .shelf-exit .scene-symbol {width:62px;height:62px}
 
 /* Keep story text anchored and visually separate from its advance instruction. */
-.vn-scene:not(.vn-prologue) .vn-copy {line-height:1.42;text-wrap:pretty}
+.vn-scene:not(.vn-prologue) .vn-copy {line-height:1.42;text-wrap:balance}
 .vn-scene:not(.vn-prologue) .vn-count {color:#ddc49f}
 .vn-scene:not(.vn-prologue) .vn-hint {color:#f4dfb8}
 .vn-scene:not(.vn-prologue) .vn-box:focus-visible {
@@ -449,3 +449,9 @@
 }
 .task-offer .go-build:active,.dispatch-actions .dispatch-build:active {translate:0 2px}
 .task-offer button:focus-visible,.with-task .dispatch-actions button:focus-visible {outline:4px solid #6e4920;outline-offset:4px}
+
+.trial-end.panel .task-note{font-size:26px;line-height:1.48;text-wrap:balance}
+.trial-end.panel .actions .physical{flex:1 1 0}
+.trial-end.panel .actions .alt{color:#493b2e;background:#fff4de94;border:2px solid #ab9472;box-shadow:0 3px 0 #aa916b}
+.trial-end.panel h2{font-size:38px}
+.trial-end.panel:focus{outline:none}
